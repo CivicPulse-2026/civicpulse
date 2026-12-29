@@ -33,6 +33,7 @@ function KpiCard({ label, icon, value, change, footer, footerRight, tone = "prim
 }
 
 export default function AdminDashboard() {
+  const today = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" });
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
@@ -141,11 +142,11 @@ export default function AdminDashboard() {
               <div className="cp-action-cluster">
                 <div className="telemetry-pill">
                   <span className="telemetry-dot"><span /></span>
-                  <span>Live Telemetry • Synced 3s ago</span>
+                  <span>Live Telemetry</span>
                 </div>
                 <button className="date-pill" onClick={() => notify("Date selector opened")}>
                   <Icon>calendar_today</Icon>
-                  <strong>Today, Oct 21</strong>
+                  <strong>Today, {today}</strong>
                   <Icon>expand_more</Icon>
                 </button>
                 <button className="export-button" onClick={() => notify("Briefing export requested")}>
